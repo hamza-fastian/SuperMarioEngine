@@ -9,8 +9,8 @@ A 16-bit VGA Mode 13h platform game written in x86 real-mode assembly.
 | Member | Roll Number | Modules |
 |---|---|---|
 | Hamza | 25F0121 | Modules 1–6 |
-| Farooq | 25F0032 | Modules 7–11 |
-| Daniyal | 25F0070 | Modules 12–15 |
+| Daniyal | 25F0032 | Modules 7–11 |
+| Farooq | 25F0070 | Modules 12–15 |
 
 ## Folder Structure
 
