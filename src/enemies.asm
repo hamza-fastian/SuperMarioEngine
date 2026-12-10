@@ -1,4 +1,4 @@
-; FILE PURPOSE: Goomba and Koopa behavior, enemy movement, shell handling, stomps, and combo scoring.
+; FILE PURPOSE: enemies.asm - Goomba, Koopa and shell behaviour.
 ; ENEMY AI, MOVEMENT, SHELLS, STOMPS AND COMBO SCORING
 
 ; ----------------------------------------------------------------------
@@ -393,6 +393,7 @@ check_mario_vs_enemy:
 
 .stomp_score:
     call award_stomp_combo
+    call sound_stomp
 
     cmp byte [si + 0], EN_GOOMBA
     jne .stomp_koopa
