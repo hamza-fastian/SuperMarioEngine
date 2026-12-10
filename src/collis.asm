@@ -1,3 +1,4 @@
+; FILE PURPOSE: Tile lookup and solid-tile collision helpers used by the player and game world.
 %ifndef COLLISION_ASM
 %define COLLISION_ASM
 ; ----------------------------------------------------------------------
