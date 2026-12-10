@@ -1,3 +1,4 @@
+; FILE PURPOSE: render.asm - drawing and rendering.
 ; =========================================================================
 ; RENDER.ASM - camera, text, panels, scenery and world rendering
 ; (8086 only: shifts by CL, short conditional jumps)
