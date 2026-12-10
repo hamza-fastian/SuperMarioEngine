@@ -134,7 +134,7 @@ str_final_score     db 'FINAL SCORE :',0
 str_press_enter     db 'PRESS ENTER FOR MENU',0
 
 str_gameover_hdr    db 'GAME OVER',0
-str_retry_prompt    db 'PRESS ENTER FOR TITLE',0
+str_retry_prompt    db 'PRESS ENTER FOR THE TITLE',0
 str_esc_menu        db 'ESC FOR MAIN MENU',0
 
 stomp_table         dw 100,200,400,500,800,1000,2000,4000,5000,8000
