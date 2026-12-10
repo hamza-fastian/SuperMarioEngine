@@ -1,3 +1,4 @@
+; FILE PURPOSE: main.asm - main game loop and state management.
 BITS 16
 CPU 8086
 ORG 100h
@@ -75,6 +76,7 @@ main_loop:
 
 .dispatch:
     call wait_frame_tick
+    call sound_update
 
     mov al, [game_state]
     cmp al, ST_TITLE
@@ -152,6 +154,7 @@ main_loop:
 ; Registers changed: all
 ; ----------------------------------------------------------------------
 exit_game:
+    call sound_off
     call restore_timer
     call restore_keyboard
 
