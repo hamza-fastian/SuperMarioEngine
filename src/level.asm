@@ -1,3 +1,4 @@
+; FILE PURPOSE: level.asm - level initialization and objects.
 ; ----------------------------------------------------------------------
 ; init_new_game
 ; Purpose  : NewGame: reset score, coins, lives, form and the whole level.
@@ -346,6 +347,7 @@ update_mushroom:
 ; Registers changed: flags
 ; ----------------------------------------------------------------------
 award_coin:
+    call sound_coin
     inc byte [coins]
     cmp byte [coins], 100
     jb .done
