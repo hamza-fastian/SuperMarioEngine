@@ -1,3 +1,4 @@
+; FILE PURPOSE: keyboard.asm - keyboard interrupt handling.
 ; ----------------------------------------------------------------------
 ; install_keyboard
 ; Purpose  : Save INT 09h and install key_irq.
@@ -50,7 +51,7 @@ restore_keyboard:
 
 ; ----------------------------------------------------------------------
 ; key_irq
-; Purpose  : INT 09h handler: reads port 60h, ignores E0, keeps the 128-byte key_table (1=held) and edge flags, sends EOI.
+; Purpose  : INT 09h handler: reads port 60h, skips E0 (and the fake Shift that follows it), keeps the 128-byte key_table (1=held) and edge flags, sends EOI.
 ; Inputs   : port 60h
 ; Outputs  : key_table, edge_* flags
 ; Registers changed: none (AX saved)
@@ -60,11 +61,22 @@ key_irq:
     in al, 60h
     cmp al, 0E0h
     jne .k_not_e0
+    mov byte [cs:e0_prefix], 1
     jmp .eoi
 .k_not_e0:
 
     mov ah, al
     and al, 7Fh
+
+    ; With NumLock on, grey arrow keys send a fake Left Shift (E0 2A / E0 AA).
+    ; Ignore Shift when it follows E0 so Mario does not start running.
+    cmp byte [cs:e0_prefix], 0
+    mov byte [cs:e0_prefix], 0
+    je .k_real_key
+    cmp al, 2Ah
+    jne .k_real_key
+    jmp .eoi
+.k_real_key:
 
     cmp al, 4Bh                 
     jne .chk_right
