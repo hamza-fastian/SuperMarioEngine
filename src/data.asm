@@ -1,3 +1,4 @@
+; FILE PURPOSE: Shared game constants, variables, player/enemy data, level maps, and sprite data.
 ; SYSTEM and DISPLAY CONSTANTS
 SCREEN_W        equ 320
 SCREEN_H        equ 200
