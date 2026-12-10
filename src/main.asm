@@ -15,6 +15,7 @@ jmp near start
 %include "level.asm"
 %include "menu.asm"
 %include "render.asm"
+%include "sound.asm"
 
 ; ----------------------------------------------------------------------
 ; start
@@ -184,6 +185,7 @@ start_player_death:
     mov word [player_vx], 0
     mov word [player_vy], -0480h
     mov byte [death_timer], 10
+    call sound_death
     ret
 
 ; ----------------------------------------------------------------------
@@ -200,6 +202,7 @@ start_pit_death:
     mov word [player_vx], 0
     mov word [player_vy], 0         ; no upward hop for a pit death
     mov byte [death_timer], 0
+    call sound_death
     ret
 
 ; ----------------------------------------------------------------------
@@ -241,6 +244,7 @@ update_dying_state:
 
 .to_gameover:
     mov byte [game_state], ST_GAMEOVER
+    call sound_gameover
     call clear_edge_keys
 .done:
     ret
