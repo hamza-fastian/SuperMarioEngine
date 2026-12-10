@@ -16,8 +16,9 @@ A 16-bit VGA Mode 13h platform game written in x86 real-mode assembly.
 
 ```text
 Mario/
-├── src/              NASM source files
-│   └── main.asm      Main file (includes other .asm files)
+├── src/              NASM source files (+ nasm.exe, AFD.EXE debugger)
+│   ├── main.asm      Main file (includes other .asm files)
+│   └── sound.asm     Non-blocking PC-speaker sound effects
 ├── screenshots/      Game screenshots
 ├── MARIO.COM         Built executable
 ├── build.BAT         Builds MARIO.COM
@@ -93,7 +94,7 @@ The level is stored in two copies:
 A custom keyboard handler:
 
 - Reads keyboard input from port `60h`.
-- Ignores the `E0` prefix.
+- Ignores the `E0` prefix, and the fake Left Shift (`E0 2A` / `E0 AA`) that some keyboards send with the grey arrow keys when NumLock is on.
 - Maintains a 128-byte key-state table named `key_table`.
 - Stores one-shot key edge flags.
 - Sends EOI after handling the interrupt.
@@ -107,6 +108,15 @@ A custom keyboard handler:
 - The game clock treats 24 frames as one second.
 
 Both interrupt vectors and the PIT rate are restored on every exit path.
+
+## Sound
+
+`sound.asm` drives the PC speaker through PIT channel 2 (port `42h`, gate on port `61h`).
+
+- `sound_start` programs the tone and stores its length in frames.
+- `sound_update` runs once per frame from `main_loop` and switches the speaker off when the count reaches 0 (or starts a queued second tone, used by the game-over sound).
+- There are no delay loops, so the game never freezes while a sound plays and sound lengths are the same on every CPU speed.
+- `exit_game` calls `sound_off` so the speaker is never left on.
 
 ## Game States
 
@@ -144,7 +154,8 @@ The game uses a state variable and a compare chain in `main_loop`.
 - Animated question-mark blocks.
 - Animated coins.
 - CONTROLS option on the title screen.
-- Pause menu with Resume, Restart Level, and Title Menu.
+- Pause menu with Resume, Restart Game, and Title Menu.
+- PC-speaker sound effects for jump, coin, stomp, death and game over (non-blocking, see below).
 - Level Complete bonus tally.
 - Enemies are activated and removed with a 32-pixel margin around the screen.
 
@@ -153,7 +164,7 @@ The game uses a state variable and a compare chain in `main_loop`.
 - Physics constants are tuned for 24 frames per second (see `data.asm`).
 - Jumping uses reduced gravity while Space is held instead of a cut-off velocity.
 - The title screen includes an additional CONTROLS option.
-- The pause screen includes Resume, Restart Level, and Title Menu options.
+- The pause screen includes Resume, Restart Game, and Title Menu options. Since there is only one level, Restart Game resets score, coins and lives too, so restarting cannot be used to farm points.
 - The Level Complete screen adds a time bonus calculated as remaining time multiplied by 50.
 - Stack parameters are used by `AddScore`, `GetTile`, and `FillRect`.
 - Other procedures still receive inputs through registers or variables.
@@ -161,7 +172,7 @@ The game uses a state variable and a compare chain in `main_loop`.
 ## Known Limitations
 
 - Only one level is available.
-- No sound effects or background music.
+- No background music (only short sound effects).
 - No saved high score.
 - Most drawing and update procedures, such as `DrawSprite`, pass parameters through registers and variables.
 - Not every procedure preserves every register.
