@@ -1,3 +1,4 @@
+; FILE PURPOSE: player.asm - Mario's movement, jumping and physics.
 ; ----------------------------------------------------------------------
 ; update_player
 ; Purpose  : Mario: input, 8.8 fixed-point acceleration/friction, jump, gravity, axis-by-axis tile collision, pit, flag pole, animation.
@@ -130,9 +131,11 @@ update_player:
     cmp ax, 0200h
     jae .fast_jump
     mov word [player_vy], JUMP_VEL_WALK
+    call sound_jump
     jmp .gravity_step
 .fast_jump:
     mov word [player_vy], JUMP_VEL_RUN
+    call sound_jump
 
 .gravity_step:
     mov dx, GRAV_NORMAL
