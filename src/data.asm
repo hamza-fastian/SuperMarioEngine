@@ -1,4 +1,4 @@
-; FILE PURPOSE: Shared game constants, variables, player/enemy data, level maps, and sprite data.
+; FILE PURPOSE: data.asm - game variables, constants and sprites.
 ; SYSTEM and DISPLAY CONSTANTS
 SCREEN_W        equ 320
 SCREEN_H        equ 200
@@ -122,7 +122,7 @@ str_ctrl_back       db 'PRESS ENTER TO RETURN',0
 
 str_paused_hdr      db 'GAME PAUSED',0
 str_pause_res       db 'RESUME GAME',0
-str_pause_rst       db 'RESTART LEVEL',0
+str_pause_rst       db 'RESTART GAME',0
 str_pause_quit      db 'TITLE MENU',0
 
 str_world_11        db 'WORLD 1-1',0
@@ -160,6 +160,11 @@ pit_ticks           dw 0
 pit_acc             dw 0
 global_frame        dw 0
 quit_flag           db 0
+
+sound_frames        db 0        ; frames left for the current tone (0 = silent)
+sound_next_div      dw 0        ; queued second tone divisor (0 = none)
+sound_next_frames   db 0        ; queued second tone length in frames
+e0_prefix           db 0        ; 1 = previous keyboard byte was E0h
 
 ; 128-byte key-state table: index = scan code, 1 = held, 0 = released.
 ; The names below are just friendly aliases for entries of that table.
