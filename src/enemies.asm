@@ -1,3 +1,4 @@
+; FILE PURPOSE: Goomba and Koopa behavior, enemy movement, shell handling, stomps, and combo scoring.
 ; ENEMY AI, MOVEMENT, SHELLS, STOMPS AND COMBO SCORING
 
 ; ----------------------------------------------------------------------
