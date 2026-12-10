@@ -1,3 +1,4 @@
+; FILE PURPOSE: menu.asm - title, pause, win and game-over menus.
 ; ----------------------------------------------------------------------
 ; update_title_state
 ; Purpose  : TITLE state: Up/Down/Enter menu, controls screen, Esc = exit.
@@ -79,7 +80,7 @@ update_title_state:
 update_paused_state:
     cmp byte [edge_p], 1
     jne .chk_esc
-    mov byte [edge_p], 0
+    call clear_edge_keys            ; drop Space/Enter pressed while paused
     mov byte [game_state], ST_PLAYING
     ret
 
@@ -124,9 +125,10 @@ update_paused_state:
     mov byte [menu_cursor], 0
     ret
 .resume:
+    call clear_edge_keys            ; drop Space pressed while paused
     mov byte [game_state], ST_PLAYING
     ret
-.restart:
+.restart:                           ; only one level, so this restarts the game
     call init_new_game
     mov byte [game_state], ST_PLAYING
 .done:
