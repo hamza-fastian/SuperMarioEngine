@@ -1,3 +1,4 @@
+; FILE PURPOSE: Sprite drawing and low-level graphics routines for game characters and objects.
 
 ; ----------------------------------------------------------------------
 ; draw_all_enemies
