@@ -1,3 +1,4 @@
+; FILE PURPOSE: Draws the heads-up display, including score, coins, world, time, lives, and health.
 ; ----------------------------------------------------------------------
 ; draw_hud
 ; Purpose  : Draw the HUD strip: SCORE, COINS, WORLD, TIME, LIVES, HEALTH hearts.
