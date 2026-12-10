@@ -1,4 +1,4 @@
-; FILE PURPOSE: Sprite drawing and low-level graphics routines for game characters and objects.
+; FILE PURPOSE: graphics.asm - drawing and rendering.
 
 ; ----------------------------------------------------------------------
 ; draw_all_enemies
