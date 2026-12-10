@@ -1,3 +1,4 @@
+; FILE PURPOSE: timer.asm - 24 FPS timer.
 ; ----------------------------------------------------------------------
 ; install_timer
 ; Purpose  : Save INT 08h, program the PIT for 24 Hz and install timer_irq.
